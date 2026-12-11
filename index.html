@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Samadhaan | EMI Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">Credit <span>Samadhaan</span></a>
+
+        <div class="header-controls">
+            <button type="button" id="languageButton">हिन्दी</button>
+            <button type="button" id="themeButton">🌙 Dark</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <p class="eyebrow" data-en="FINANCIAL CALCULATOR" data-hi="वित्तीय कैलकुलेटर">FINANCIAL CALCULATOR</p>
+            <h1 data-en="Personal Loan EMI Calculator" data-hi="पर्सनल लोन EMI कैलकुलेटर">Personal Loan EMI Calculator</h1>
+            <p data-en="Calculate your monthly EMI and understand your repayment better."
+               data-hi="अपनी मासिक EMI की गणना करें और अपने भुगतान को बेहतर समझें।">
+                Calculate your monthly EMI and understand your repayment better.
+            </p>
+        </section>
+
+        <section class="calculator">
+
+            <div class="input-section">
+                <h2 data-en="Enter loan details" data-hi="लोन की जानकारी भरें">Enter loan details</h2>
+
+                <form id="emiForm" novalidate>
+
+                    <div class="field">
+                        <label for="amount" data-en="Loan amount (₹)" data-hi="लोन की राशि (₹)">Loan amount (₹)</label>
+                        <input type="text" id="amount" placeholder="e.g. 10,00,000"
+                            data-placeholder-en="e.g. 10,00,000"
+                            data-placeholder-hi="उदाहरण: 10,00,000"
+                            inputmode="numeric" autocomplete="off">
+                    </div>
+
+                    <div class="field">
+                        <label for="rate" data-en="Annual interest rate (%)" data-hi="वार्षिक ब्याज दर (%)">Annual interest rate (%)</label>
+                        <input type="text" id="rate" placeholder="e.g. 8.5"
+                            data-placeholder-en="e.g. 8.5"
+                            data-placeholder-hi="उदाहरण: 8.5"
+                            inputmode="decimal" autocomplete="off">
+                    </div>
+
+                    <div class="field">
+                        <label for="tenure" data-en="Loan tenure (Years)" data-hi="लोन की अवधि (वर्ष)">Loan tenure (Years)</label>
+                        <input type="text" id="tenure" placeholder="e.g. 5"
+                            data-placeholder-en="e.g. 5"
+                            data-placeholder-hi="उदाहरण: 5"
+                            inputmode="numeric" autocomplete="off">
+                    </div>
+
+                    <p id="errorMessage" class="error-message" role="alert" hidden></p>
+
+                    <button type="submit" class="calculate-btn" id="calculateButton">
+                        <span data-en="Calculate EMI" data-hi="EMI की गणना करें">Calculate EMI</span> →
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="result-section" id="resultSection" hidden>
+
+                <div class="emi-box">
+                    <p data-en="YOUR MONTHLY EMI" data-hi="आपकी मासिक EMI">YOUR MONTHLY EMI</p>
+                    <h2 id="emi">₹0.00</h2>
+                </div>
+
+                <div class="chart-area">
+                    <div class="donut-chart" id="donutChart">
+                        <div class="chart-center">
+                            <span data-en="Loan" data-hi="लोन">Loan</span>
+                            <strong data-en="Breakdown" data-hi="विवरण">Breakdown</strong>
+                        </div>
+                    </div>
+
+                    <div class="chart-legend">
+                        <p>
+                            <span class="principal-dot"></span>
+                            <span data-en="Principal" data-hi="मूल राशि">Principal</span>
+                            <strong id="principal">₹0.00</strong>
+                        </p>
+                        <p>
+                            <span class="interest-dot"></span>
+                            <span data-en="Interest" data-hi="ब्याज">Interest</span>
+                            <strong id="interest">₹0.00</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-row">
+                        <span data-en="Loan amount" data-hi="लोन की राशि">Loan amount</span>
+                        <strong id="loanAmount">₹0.00</strong>
+                    </div>
+
+                    <div class="result-row">
+                        <span data-en="Total interest" data-hi="कुल ब्याज">Total interest</span>
+                        <strong id="totalInterest">₹0.00</strong>
+                    </div>
+
+                    <div class="result-row total-row">
+                        <span data-en="Total amount payable" data-hi="कुल भुगतान राशि">Total amount payable</span>
+                        <strong id="total">₹0.00</strong>
+                    </div>
+                </div>
+
+                <p class="result-note"
+                   data-en="This is an estimated amount. Your actual EMI may vary depending on your lender's terms and conditions."
+                   data-hi="यह अनुमानित राशि है। आपकी वास्तविक EMI लोन देने वाली संस्था की शर्तों के अनुसार अलग हो सकती है।">
+                    This is an estimated amount. Your actual EMI may vary depending on your lender's terms and conditions.
+                </p>
+
+                <p class="loan-tip" id="loanTip"></p>
+
+            </div>
+        </section>
+
+        <section class="help-section">
+            <h2 data-en="Need a little help?" data-hi="क्या आपको मदद चाहिए?">Need a little help?</h2>
+            <p class="help-intro"
+               data-en="Follow these simple steps to use the calculator."
+               data-hi="कैलकुलेटर का उपयोग करने के लिए इन आसान चरणों का पालन करें।">
+                Follow these simple steps to use the calculator.
+            </p>
+
+            <details>
+                <summary data-en="How do I use the EMI calculator?" data-hi="EMI कैलकुलेटर का उपयोग कैसे करें?">How do I use the EMI calculator?</summary>
+                <ol>
+                    <li data-en="Enter the total loan amount in rupees." data-hi="लोन की कुल राशि रुपये में दर्ज करें।">Enter the total loan amount in rupees.</li>
+                    <li data-en="Enter the annual interest rate given by your lender." data-hi="लोन देने वाली संस्था की वार्षिक ब्याज दर दर्ज करें।">Enter the annual interest rate given by your lender.</li>
+                    <li data-en="Enter the repayment period in years." data-hi="लोन चुकाने की अवधि वर्षों में दर्ज करें।">Enter the repayment period in years.</li>
+                    <li data-en="Click Calculate EMI to view your monthly payment and loan breakdown." data-hi="अपनी मासिक EMI और लोन का विवरण देखने के लिए EMI की गणना करें पर क्लिक करें।">Click Calculate EMI to view your monthly payment and loan breakdown.</li>
+                </ol>
+            </details>
+
+            <details>
+                <summary data-en="What does the interest rate mean?" data-hi="ब्याज दर का क्या मतलब है?">What does the interest rate mean?</summary>
+                <p data-en="It is the yearly percentage charged by the lender on the loan amount."
+                   data-hi="यह वह वार्षिक प्रतिशत है जो लोन देने वाली संस्था लोन राशि पर ब्याज के रूप में लेती है।">
+                    It is the yearly percentage charged by the lender on the loan amount.
+                </p>
+            </details>
+
+            <details>
+                <summary data-en="Why does loan tenure matter?" data-hi="लोन की अवधि क्यों महत्वपूर्ण है?">Why does loan tenure matter?</summary>
+                <p data-en="A longer tenure usually reduces your monthly EMI but can increase the total interest you pay."
+                   data-hi="लंबी अवधि से आमतौर पर मासिक EMI कम होती है, लेकिन कुल ब्याज बढ़ सकता है।">
+                    A longer tenure usually reduces your monthly EMI but can increase the total interest you pay.
+                </p>
+            </details>
+
+            <details>
+                <summary data-en="Is this the final EMI offered by a bank?" data-hi="क्या यह बैंक द्वारा दी जाने वाली अंतिम EMI है?">Is this the final EMI offered by a bank?</summary>
+                <p data-en="No. This calculator provides an estimate. The final amount depends on the lender's rate, charges and loan terms."
+                   data-hi="नहीं। यह कैलकुलेटर केवल अनुमान देता है। अंतिम राशि ब्याज दर, शुल्क और लोन की शर्तों पर निर्भर करती है।">
+                    No. This calculator provides an estimate. The final amount depends on the lender's rate, charges and loan terms.
+                </p>
+            </details>
+        </section>
+
+        <section class="contact-section">
+            <h2 data-en="Have a question or found an issue?" data-hi="कोई सवाल है या कोई समस्या मिली?">Have a question or found an issue?</h2>
+            <p data-en="For questions, feedback or to report a technical problem, contact the project developer."
+               data-hi="सवाल, सुझाव या तकनीकी समस्या बताने के लिए प्रोजेक्ट डेवलपर से संपर्क करें।">
+                For questions, feedback or to report a technical problem, contact the project developer.
+            </p>
+            <a href="mailto:asthapal744@gmail.com?subject=EMI%20Calculator%20Feedback">
+                asthapal744@gmail.com
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p data-en="Credit Samadhaan | EMI Calculator "
+           data-hi="Credit Samadhaan | EMI कैलकुलेटर ">
+            Credit Samadhaan | EMI Calculator
+        </p>
+       
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
