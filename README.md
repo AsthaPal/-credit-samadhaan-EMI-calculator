@@ -1,9 +1,11 @@
 
 
 ***<u>Credit Samadhaan - EMI Calculator</u>***
+
 This is a simple EMI Calculator project developed as part of the Software Development Intern assignment at Credit Samadhaan. The idea behind this project is to make it easier for users to calculate their monthly loan payments by entering the loan amount, interest rate and repayment period.
 
 ***<u>About the Project</u>***
+
 This calculator takes three inputs and displays the estimated monthly EMI along with the total interest and total repayment amount. I have also added a few features to make it easier to use.
 
 ***<u>Features:</u>***
@@ -38,7 +40,7 @@ The calculator uses the standard reducing-balance EMI formula:
 * **R** = Monthly interest rate
 * **N** = Total number of monthly payments
 
-***<u>Note:</u>***For a 0% interest rate, the loan amount is divided equally across the repayment months.
+<u>Note:</u> For a 0% interest rate, the loan amount is divided equally across the repayment months.
 The results are estimates for general understanding. Actual EMI may vary depending on the lender's interest rate, charges and loan terms.
 
 
