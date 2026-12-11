@@ -1,0 +1,496 @@
+
+:root {
+    --blue: #2556A3;
+    --yellow: #E6BF4A;
+    --light-blue: #EEF3FA;
+    --background: #F7F8FA;
+    --white: #FFFFFF;
+    --text: #26364D;
+    --muted: #707B8B;
+    --border: #E2E7EF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.header {
+    background: var(--white);
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--blue);
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #B38B19;
+}
+
+.header-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.header-controls button {
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--blue);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.header-controls button:hover {
+    background: var(--light-blue);
+}
+
+.container {
+    max-width: 900px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.intro h1 {
+    color: var(--blue);
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.intro p:last-child {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.calculator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(37, 86, 163, 0.06);
+}
+
+.input-section,
+.result-section {
+    padding: 32px;
+}
+
+.input-section {
+    border-right: 1px solid var(--border);
+}
+
+.input-section h2,
+.help-section h2,
+.contact-section h2 {
+    color: var(--blue);
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.field {
+    margin-bottom: 21px;
+}
+
+.field label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.field input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    background: var(--white);
+}
+
+.field input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px rgba(37, 86, 163, 0.08);
+}
+
+.field input::placeholder {
+    color: #A2AAB5;
+}
+
+.calculate-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.calculate-btn:hover {
+    background: #1D478A;
+}
+
+.calculate-btn:disabled {
+    background: #9AA6B7;
+    cursor: not-allowed;
+    opacity: 0.85;
+}
+
+.error-message {
+    color: #C0392B;
+    font-size: 13px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.result-section {
+    background: #FBFCFE;
+}
+
+.emi-box {
+    background: var(--blue);
+    color: var(--white);
+    text-align: center;
+    padding: 23px;
+    border-radius: 9px;
+    margin-bottom: 25px;
+}
+
+.emi-box p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: #E2EAF7;
+}
+
+.emi-box h2 {
+    font-size: 30px;
+}
+
+.chart-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin: 20px 0 25px;
+}
+
+.donut-chart {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(var(--blue) 0% 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart-center {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.chart-center strong {
+    color: var(--blue);
+    margin-top: 4px;
+}
+
+.chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 12px;
+}
+
+.chart-legend p {
+    display: grid;
+    grid-template-columns: 10px auto;
+    gap: 5px 8px;
+    align-items: center;
+}
+
+.chart-legend strong {
+    grid-column: 2;
+    color: var(--text);
+}
+
+.principal-dot,
+.interest-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.principal-dot {
+    background: var(--blue);
+}
+
+.interest-dot {
+    background: var(--yellow);
+}
+
+.result-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.result-row:last-child {
+    border-bottom: none;
+}
+
+.result-row span {
+    color: var(--muted);
+}
+
+.result-row strong {
+    color: var(--text);
+    text-align: right;
+}
+
+.total-row strong {
+    color: var(--blue);
+}
+
+.result-note {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.loan-tip {
+    color: var(--blue);
+    background: var(--light-blue);
+    border-left: 3px solid var(--yellow);
+    border-radius: 4px;
+    padding: 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.help-section,
+.contact-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    margin-top: 25px;
+}
+
+.help-section h2,
+.contact-section h2 {
+    margin-bottom: 10px;
+}
+
+.help-intro,
+.contact-section p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+details {
+    border-top: 1px solid var(--border);
+    padding: 15px 0;
+    font-size: 14px;
+}
+
+summary {
+    color: var(--blue);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+details p,
+details ol {
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 12px 0 0 20px;
+}
+
+.contact-section a {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.contact-section a:hover {
+    text-decoration: underline;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Dark theme */
+body.dark-theme {
+    --background: #151D2B;
+    --white: #202B3D;
+    --text: #F1F4F8;
+    --muted: #B3BDCC;
+    --border: #38465A;
+    --light-blue: #293B55;
+}
+
+body.dark-theme .header,
+body.dark-theme .calculator,
+body.dark-theme .help-section,
+body.dark-theme .contact-section,
+body.dark-theme .result-card {
+    background: var(--white);
+}
+
+body.dark-theme .result-section {
+    background: #1B2638;
+}
+
+body.dark-theme .chart-center {
+    background: #202B3D;
+}
+
+body.dark-theme .field input {
+    background: #192436;
+    color: white;
+    border-color: var(--border);
+}
+
+body.dark-theme .header-controls button {
+    background: #293B55;
+    color: white;
+    border-color: var(--border);
+}
+
+body.dark-theme .result-row strong {
+    color: #F1F4F8;
+}
+
+body.dark-theme .logo {
+    color: #FFFFFF;
+}
+
+body.dark-theme summary {
+    color: #8FB8FF;
+}
+
+body.dark-theme .loan-tip {
+    color: #DCE8FA;
+}
+
+body.dark-theme .total-row strong {
+    color: #8FB8FF;
+}
+
+@media (max-width: 700px) {
+    .header {
+        padding: 18px 20px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .header-controls {
+        gap: 6px;
+    }
+
+    .header-controls button {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .container {
+        margin: 30px auto;
+    }
+
+    .intro h1 {
+        font-size: 26px;
+    }
+
+    .calculator {
+        grid-template-columns: 1fr;
+    }
+
+    .input-section {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .input-section,
+    .result-section {
+        padding: 24px;
+    }
+
+    .help-section,
+    .contact-section {
+        padding: 22px;
+    }
+}
